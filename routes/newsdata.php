@@ -17,7 +17,6 @@ Route::middleware(['web', 'auth', 'locked', 'system_lock', 'two_factor', 'role']
 
     // Settings
     Route::get('/settings/newsdata', [SettingsController::class, 'index'])->name('settings.newsdata');
-    Route::post('/settings/newsdata/save', [NewsDataController::class, 'saveSettings'])->name('settings.newsdata.save');
     Route::post('/settings/newsdata/test', [SettingsController::class, 'test'])->name('settings.newsdata.test');
 
     // API endpoints
