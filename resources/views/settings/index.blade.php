@@ -23,7 +23,6 @@
     </div>
 
     {{-- API Key --}}
-    @php $apiKey = app(\hexa_core\Services\CredentialService::class)->getMasked('newsdata', 'api_key'); @endphp
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
         <h2 class="text-lg font-semibold text-gray-900 mb-4">API Key</h2>
 
@@ -32,7 +31,7 @@
                 <label class="block text-sm font-medium text-gray-700 mb-1">NewsData API Key</label>
 
                 <div id="newsdata-masked" class="{{ $apiKey ? '' : 'hidden' }}">
-                    <input type="password" value="{{ $apiKey }}" disabled
+                    <input type="text" value="{{ $apiKey }}" disabled
                         class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm bg-gray-50 text-gray-500 mb-2">
                 </div>
                 <div id="newsdata-no-key" class="{{ $apiKey ? 'hidden' : '' }}">
@@ -142,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(data => {
             if (data.success) {
                 hasKey = true;
-                masked.querySelector('input').value = data.api_key || key;
+                masked.querySelector('input').value = data.masked_key;
                 showViewMode();
                 showResult(true, data.message || 'API key saved.');
             } else { showResult(false, data.message || 'Failed to save.'); }

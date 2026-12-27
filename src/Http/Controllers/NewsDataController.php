@@ -2,6 +2,7 @@
 
 namespace hexa_package_newsdata\Http\Controllers;
 
+use hexa_core\Models\ActivityLog;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use hexa_package_newsdata\Services\NewsDataService;
@@ -43,12 +44,19 @@ class NewsDataController extends Controller
     {
         $request->validate(['api_key' => 'required|string']);
 
-        app(\hexa_core\Services\CredentialService::class)->store('newsdata', 'api_key', (string) $request->input('api_key'));
+        // CRITICAL - see BUGLOG.md NEWSDATA-BUG-002.
+        // Summary: saves the NewsData key and answers with its masked form only.
+        // Issue: the answer to a save carried the whole key back to the browser (found 2026-12-26).
+        // Solution: the page gets Hexa Core's own mask, the last four characters, so there is no
+        // whole key to show; hiding it in the page alone would still have sent it.
+        // Test: SettingsKeyTest::test_a_saved_key_never_comes_back.
+        app(\hexa_core\Services\CredentialService::class)->store('newsdata', 'api_key', trim((string) $request->input('api_key')));
+        ActivityLog::log('newsdata', 'api_key_saved', 'The NewsData API key was saved.');
 
         return response()->json([
             'success' => true,
             'message' => 'NewsData API key saved successfully.',
-            'api_key' => $request->input('api_key'),
+            'masked_key' => app(\hexa_core\Services\CredentialService::class)->getMasked('newsdata', 'api_key'),
         ]);
     }
 

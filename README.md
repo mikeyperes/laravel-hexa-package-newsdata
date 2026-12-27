@@ -8,14 +8,14 @@ Searches the NewsData.io news service and returns every story in one fixed set o
 - Package slug: `newsdata`
 - Composer name: `hexawebsystems/laravel-hexa-package-newsdata`
 - PHP namespace: `hexa_package_newsdata`
-- Version: `2.0.9`
+- Version: `2.0.10`
 - Installed on: Publish
 
 ## Required packages and tools
 
 - PHP `^8.2`: the language, declared in `composer.json`.
 - Laravel: routes, views and logging. Not declared in `composer.json`.
-- Hexa Core: credential storage, page layout, sign-in and role checks, sidebar links, package card and the protected web client. Not declared in `composer.json`.
+- Hexa Core: credential storage, page layout, sign-in and role checks, sidebar links, activity log, package card and the protected web client. Not declared in `composer.json`.
 
 ## Features
 
@@ -33,7 +33,7 @@ Every route needs a signed-in user whose role allows that route name (`web`, `au
 | `GET /newsdata` | `newsdata.index` | Test page for searches |
 | `GET /raw-newsdata` | `newsdata.raw` | The same test page |
 | `GET /settings/newsdata` | `settings.newsdata` | Settings page |
-| `POST /settings/newsdata/save` | `settings.newsdata.save` | Saves the key |
+| `POST /settings/newsdata/save` | `settings.newsdata.save` | Saves the key and answers with its last four characters |
 | `POST /settings/newsdata/test` | `settings.newsdata.test` | Tests the key sent, or the saved one |
 | `POST /newsdata/search` | `newsdata.search` | Searches; needs `query`, takes `size` and `language` |
 
@@ -41,7 +41,7 @@ The package has no commands.
 
 ## Settings
 
-- The NewsData.io key: Hexa Core credential `newsdata` / `api_key`, no default. Set it at `/settings/newsdata`, which also has the Test button.
+- The NewsData.io key: Hexa Core credential `newsdata` / `api_key`, no default. Set it at `/settings/newsdata`, which shows its last four characters and has the Test button.
 - `newsdata.default_country`: countries sent when a search names none. Default `us,gb,ca,au`, environment value `NEWSDATA_DEFAULT_COUNTRY`. Empty searches every country.
 - `newsdata.max_page_size`: the most stories one request may ask for. Default `10`, environment value `NEWSDATA_MAX_PAGE_SIZE`.
 - `newsdata.max_query_length`: the longest query in characters, never below 10. Default `100`, environment value `NEWSDATA_MAX_QUERY_LENGTH`.
@@ -56,7 +56,7 @@ The package has no commands.
 
 ## What it calls
 
-- Hexa Core: `CredentialService`, `SafeOutboundHttpClient` and `PackageRegistryService`.
+- Hexa Core: `CredentialService`, `ActivityLog`, `SafeOutboundHttpClient` and `PackageRegistryService`.
 - NewsData.io, at `newsdata.io`: `news` and `latest` of version 1. One request each, no redirects, at most 4 MB and 15 seconds (10 for the key test).
 
 ## Code layout
@@ -71,6 +71,6 @@ The package has no commands.
 
 ## Tests
 
-Covered: the search request, the story fields, a missing key, bad and oversized answers, redirects and failures without showing the key, the key test, and that the package starts with every route behind sign-in.
+Covered: the search request, the story fields, a missing key, bad and oversized answers, redirects and failures without showing the key, saving a key without showing it, the key test, and that the package starts with every route behind sign-in.
 
 Run from the application root: `php scripts/test-packages.php --package=laravel-hexa-package-newsdata`
