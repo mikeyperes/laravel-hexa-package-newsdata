@@ -2,7 +2,7 @@
 
 The connection to NewsData, the outside service that gives us news stories.
 
-- `newsdata.io`: the service's own address; only this package sends requests to it.
+- `https://newsdata.io/api/1/`: the address its requests go to; only this package sends them.
 
 ## How to call it
 
