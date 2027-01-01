@@ -1,6 +1,7 @@
 {
     "name": "hexawebsystems/laravel-hexa-package-newsdata",
     "description": "NewsData.io — news API integration for article search, headline fetching, and content sourcing.",
+    "version": "2.1.1",
     "type": "library",
     "license": "proprietary",
     "require": {

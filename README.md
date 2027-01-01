@@ -8,7 +8,7 @@ Searches the NewsData.io news service and returns every story in one fixed set o
 - Package slug: `newsdata`
 - Composer name: `hexawebsystems/laravel-hexa-package-newsdata`
 - PHP namespace: `hexa_package_newsdata`
-- Version: `2.1.0`
+- Version: `2.1.1`
 - Installed on: Publish
 
 ## Required packages and tools
